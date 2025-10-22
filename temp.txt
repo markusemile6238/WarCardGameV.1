@@ -1,0 +1,33 @@
+// the card on table in a queue
+        List<Queue<Card>> cardOnTable = new List<Queue<Card>>();
+        foreach (Player player in players)
+        {
+            cardOnTable.Add(player.DropNextCard());
+        }
+        
+        // display the card
+        for (int i = 0; i < 7; i++)
+        {
+            string title = "";
+            string line = "";
+            
+            for (int j=0 ; j < players.Count ; j++)
+            {
+                if (i == 0)
+                {
+                    title += "   " + players[j].name+"   ";
+                }
+                line += cardOnTable[j].ToString().Split("\n")[i]+"  ";
+            }
+            if(i==0) Console.WriteLine($"{title}\n");
+            Console.WriteLine(line);
+        }
+
+        // check value
+        List<int> playerValueCardOnTable = cardOnTable.Select(c => c.value).ToList();
+        int maxvalue = playerValueCardOnTable.Max();
+        List<Card> gagnants = cardOnTable.Where(c => c.value == maxvalue).ToList();
+        if (gagnants.Count > 1)
+        {
+            //bataille et ajout de carte dans la manche
+        }

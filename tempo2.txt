@@ -1,0 +1,64 @@
+﻿CheckAllDeckBeforeNextSleeve();
+
+        List<Player> lesPlayers = lesP ?? this.players;
+
+
+        foreach (Player player in lesPlayers)
+        {
+            Console.WriteLine(player.ControleDeck());
+        }
+
+
+
+
+
+        var winners = CheckWhoWon(lesPlayers);
+        if (winners.Count == 1)
+        {
+            Console.WriteLine($"{winners.ElementAt(0).name} winners !!!\n");
+           
+            List<Player> loosers = lesPlayers.Except(winners).ToList();
+            foreach (Player looser in loosers)
+            {
+                Console.WriteLine($"looser=>{looser.name}");
+                looser.Discard(looser.DropNextCard());
+                //DropedCardOfPlayers();
+               // DisplayDecks();
+            }
+            winners.ElementAt(0).Discard(winners.ElementAt(0).DropNextCard());
+
+            
+            //DropedCardOfPlayers();
+            foreach(Player player in players)
+            {
+                winners.ElementAt(0).AddCards(player.GetDiscarded().ToArray());
+                player.ResetDiscard();
+            }
+           
+            //DisplayDecks();
+            Console.ReadLine();
+            NextSleeve();
+        }
+        else
+        {
+            List<Player> loosers = lesPlayers.Except(winners).ToList();
+            foreach (Player looser in loosers) { 
+            Console.WriteLine($"looser=>{looser.name}");
+                looser.Discard(looser.DropNextCard());
+                //DropedCardOfPlayers();
+               // DisplayDecks();
+            }
+            //DropedCardOfPlayers();
+            Console.WriteLine("Battle !!! \n [ENTER TO BEGIN THE BATTLE] ");
+            Console.ReadLine();
+            foreach(Player winner in winners)
+            {    // first card on back
+                winner.Discard(winner.DropNextCard());
+                CheckAllDeckBeforeNextSleeve();
+               // Console.WriteLine($"<== Carte inverser {winner.PeekNextCard().value} ==>");
+                winner.Discard(winner.DropNextCard());
+                CheckAllDeckBeforeNextSleeve();                
+            }
+           // DisplayDecks();
+            Console.ReadLine();
+            NextSleeve(winners);
